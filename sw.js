@@ -1,5 +1,5 @@
-const CACHE='bmz-v6';
-const FILES=['./','index.html','manifest.webmanifest','ShofarRegular.ttf','ShofarDemi-Bold.ttf','frl400.woff','frl500.woff','icon-192.png','icon-512.png','maskable-512.png'];
+const CACHE='bmz-v7';
+const FILES=['./','index.html','manifest.webmanifest','GuttmanKeren.ttf','frl400.woff','frl500.woff','icon-192.png','icon-512.png','maskable-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==CACHE).map(n=>caches.delete(n)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
