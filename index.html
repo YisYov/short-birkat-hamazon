@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<title>נוסח ברכת המזון הקצר</title>
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)">
+<style>
+@font-face{font-family:SH;src:url(ShofarRegular.ttf);font-weight:400;font-display:swap}
+@font-face{font-family:SH;src:url(ShofarDemi-Bold.ttf);font-weight:700;font-display:swap}
+@font-face{font-family:FRL;src:url(frl400.woff);font-weight:400;font-display:swap}
+@font-face{font-family:FRL;src:url(frl500.woff);font-weight:500;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121212);--ink:light-dark(#141414,#ececec);--mut:light-dark(#8a8a8a,#8d8d8d);--line:light-dark(#e4e4e4,#2a2a2a);--soft:light-dark(#f6f6f4,#1b1b1b);--z:1}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 FRL,"Frank Ruhl Libre",serif;overflow-x:clip}
+main{max-width:620px;margin:0 auto;padding:0 18px 60px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.b{position:relative}.lab{position:absolute;right:0;bottom:100%;margin-bottom:2px;font:500 12px/1 FRL,serif;color:var(--mut);opacity:.75;white-space:nowrap}.lab br{display:none}.lab::after{content:""}</style>
+</head>
+<body>
+<style>
+.bar{position:sticky;top:0;padding-top:max(8px,env(safe-area-inset-top))!important;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 14px}
+.bar a{color:var(--mut);text-decoration:none;font-size:15px;padding:10px 6px}
+.bar a:focus-visible,.bar button:focus-visible,summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.zm{display:flex;gap:6px}
+.zm button{width:44px;height:44px;border-radius:22px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font:500 17px FRL,serif;cursor:pointer}
+</style>
+<div class="bar"><nav><a href="#bracha">הברכה</a><a href="#teshuva">השו"ת</a></nav><div class="zm"><button id="dn" aria-label="הקטנת טקסט">א-</button><button id="up" aria-label="הגדלת טקסט">א+</button></div></div>
+<main>
+<style>
+h1{font:700 34px/1.1 SH,serif;text-align:center;margin:30px 0 0}
+.dash{width:26px;border-top:1.5px solid var(--ink);margin:16px auto 24px}
+.br{font-family:SH,serif;font-size:calc(22px*var(--z));line-height:1.6}
+.b{margin:0 0 1.1em}
+.l{padding-right:1.4em;text-indent:-1.4em}
+.l.c{text-indent:0}
+.first{font-weight:700;font-size:1.2em}
+.i{display:block;font:calc(13px*var(--z))/1.4 FRL,serif;color:var(--mut);padding-right:1.4em;margin:2px 0 4px}
+.br .i{text-indent:0}
+.add{display:flex;align-items:center;gap:10px;margin:8px 1.4em 10px 0;min-height:44px;padding:6px 14px 6px 16px;border:1px solid var(--line);border-radius:22px;background:var(--soft);color:var(--ink);font:500 calc(15px*var(--z)) FRL,serif;cursor:pointer;width:fit-content;text-indent:0}
+.add:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.pl{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--bg);font:500 17px/1 FRL,serif;transition:transform .2s}
+.add[aria-expanded=true] .pl{transform:rotate(45deg)}
+.ib{margin:0 1.4em 14px 0;padding:6px 16px;border-radius:16px;background:var(--soft);text-indent:0}
+.ib:not([hidden]){animation:op .25s ease}
+@keyframes op{from{opacity:0;transform:translateY(-4px)}}
+.ir{padding:10px 0;border-bottom:1px solid var(--line)}
+.ir:last-child{border:0}
+.ik{display:block;font:500 calc(13px*var(--z))/1.3 FRL,serif;color:var(--mut);margin-bottom:2px}
+.it{display:block;font:calc(20px*var(--z))/1.5 SH,serif}
+.fb{display:inline-flex;align-items:center;gap:6px;margin-top:8px;min-height:36px;padding:4px 14px;border-radius:18px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 calc(13px*var(--z)) FRL,serif;cursor:pointer}
+.fb::before{content:"";width:7px;height:7px;border-left:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg) translateY(-2px);transition:transform .2s}
+.fb[aria-expanded=true]::before{transform:rotate(135deg) translate(-2px,-1px)}
+.fb:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.fl{margin-top:10px;padding:12px 14px;border-radius:12px;background:var(--bg);font:calc(18px*var(--z))/1.75 SH,serif;text-align:right}
+.fl p{margin:0 0 .5em}.fl p:last-child{margin:0}
+.fl:not([hidden]){animation:op .25s ease}
+.src2{font-size:calc(12px*var(--z));color:var(--mut);padding:8px 0 4px}
+.hint{font-size:calc(13px*var(--z));color:var(--mut);text-align:center;margin:-4px 0 18px}
+
+</style>
+<section id="bracha">
+<h1>נֹסַח בִּרְכַּת הַמָּזוֹן הַקָּצָר</h1>
+<div class="dash"></div>
+<div class="br">
+
+<div class="b"><span class="lab">ברכה ראשונה · הזן</span>
+<div class="l"><span class="first">בָּרוּךְ</span> אַתָּה ה', אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם,</div>
+<div class="l c">הַזָּן אֶת הָעוֹלָם כֻּלּוֹ בְּטוּבוֹ בְּחֵן בְּחֶסֶד וּבְרַחֲמִים</div>
+<div class="l c">וּמְפַרְנֵס לַכֹּל וּמֵכִין מָזוֹן לְכָל בְּרִיּוֹתָיו אֲשֶׁר בָּרָא.</div>
+<div class="l c">בָּרוּךְ אַתָּה ה', הַזָּן אֶת הַכֹּל:</div>
+</div>
+
+<div class="b"><span class="lab">ברכה שנייה · הארץ</span>
+<div class="l"><span class="first">נוֹדֶה</span> לְּךָ ה' אֱלֹהֵינוּ עַל שֶׁהִנְחַלְתָּ לַאֲבוֹתֵינוּ</div>
+<div class="l c">אֶרֶץ חֶמְדָּה טוֹבָה וּרְחָבָה, בְּרִית וְתוֹרָה,</div>
+<div class="l c">וְעַל שֶׁהוֹצֵאתָנוּ מֵאֶרֶץ מִצְרַיִם.</div>
+<button class="add" aria-expanded="false" aria-controls="ins1"><span class="pl" aria-hidden="true">+</span>בחנוכה ובפורים</button>
+<div class="ib" id="ins1" hidden><div class="ir"><span class="ik">חנוכה</span><span class="it">וְעַל נִסֶּיךָ שֶׁעָשִׂיתָ לָנוּ בִּימֵי הַחֲנוּכָּה.</span><button class="fb" aria-expanded="false" aria-controls="f1">הנוסח המלא</button><div class="fl" id="f1" hidden><p>עַל הַנִּסִּים וְעַל הַפֻּרְקָן וְעַל הַגְּבוּרוֹת וְעַל הַתְּשׁוּעוֹת וְעַל הַמִּלְחָמוֹת שֶׁעָשִׂיתָ לַאֲבוֹתֵינוּ בַּיָּמִים הָהֵם בַּזְּמַן הַזֶּה,</p><p>בִּימֵי מַתִּתְיָהוּ בֶן יוֹחָנָן כֹּהֵן גָּדוֹל חַשְׁמוֹנָאִי וּבָנָיו, כְּשֶׁעָמְדָה מַלְכוּת יָוָן הָרְשָׁעָה עַל עַמְּךָ יִשְׂרָאֵל לְהַשְׁכִּיחָם תּוֹרָתֶךָ וּלְהַעֲבִירָם מֵחֻקֵּי רְצוֹנֶךָ. וְאַתָּה בְּרַחֲמֶיךָ הָרַבִּים עָמַדְתָּ לָהֶם בְּעֵת צָרָתָם, רַבְתָּ אֶת רִיבָם, דַּנְתָּ אֶת דִּינָם, נָקַמְתָּ אֶת נִקְמָתָם. מָסַרְתָּ גִבּוֹרִים בְּיַד חַלָּשִׁים וְרַבִּים בְּיַד מְעַטִּים וּטְמֵאִים בְּיַד טְהוֹרִים וּרְשָׁעִים בְּיַד צַדִּיקִים וְזֵדִים בְּיַד עוֹסְקֵי תוֹרָתֶךָ. וּלְךָ עָשִׂיתָ שֵׁם גָּדוֹל וְקָדוֹשׁ בְּעוֹלָמֶךָ, וּלְעַמְּךָ יִשְׂרָאֵל עָשִׂיתָ תְּשׁוּעָה גְדוֹלָה וּפֻרְקָן כְּהַיּוֹם הַזֶּה. וְאַחַר כָּךְ בָּאוּ בָנֶיךָ לִדְבִיר בֵּיתֶךָ, וּפִנּוּ אֶת הֵיכָלֶךָ וְטִהֲרוּ אֶת מִקְדָּשֶׁךָ, וְהִדְלִיקוּ נֵרוֹת בְּחַצְרוֹת קָדְשֶׁךָ, וְקָבְעוּ שְׁמוֹנַת יְמֵי חֲנֻכָּה אֵלּוּ לְהוֹדוֹת וּלְהַלֵּל לְשִׁמְךָ הַגָּדוֹל.</p></div></div><div class="ir"><span class="ik">פורים</span><span class="it">וְעַל נִסֶּיךָ שֶׁעָשִׂיתָ לָנוּ בִּימֵי הַפּוּרִים.</span><button class="fb" aria-expanded="false" aria-controls="f2">הנוסח המלא</button><div class="fl" id="f2" hidden><p>עַל הַנִּסִּים וְעַל הַפֻּרְקָן וְעַל הַגְּבוּרוֹת וְעַל הַתְּשׁוּעוֹת וְעַל הַמִּלְחָמוֹת שֶׁעָשִׂיתָ לַאֲבוֹתֵינוּ בַּיָּמִים הָהֵם בַּזְּמַן הַזֶּה,</p><p>בִּימֵי מָרְדְּכַי וְאֶסְתֵּר בְּשׁוּשַׁן הַבִּירָה, כְּשֶׁעָמַד עֲלֵיהֶם הָמָן הָרָשָׁע, בִּקֵּשׁ לְהַשְׁמִיד לַהֲרֹג וּלְאַבֵּד אֶת כָּל הַיְּהוּדִים, מִנַּעַר וְעַד זָקֵן, טַף וְנָשִׁים, בְּיוֹם אֶחָד, בִּשְׁלוֹשָׁה עָשָׂר לְחֹדֶשׁ שְׁנֵים עָשָׂר הוּא חֹדֶשׁ אֲדָר, וּשְׁלָלָם לָבוֹז. וְאַתָּה בְּרַחֲמֶיךָ הָרַבִּים הֵפַרְתָּ אֶת עֲצָתוֹ, וְקִלְקַלְתָּ אֶת מַחֲשַׁבְתּוֹ, וַהֲשֵׁבֹתָ לוֹ גְּמוּלוֹ בְרֹאשׁוֹ, וְתָלוּ אוֹתוֹ וְאֶת בָּנָיו עַל הָעֵץ.</p></div></div><div class="src2">הנוסח המלא: נוסח אשכנז, מתוך ויקיטקסט</div></div>
+<div class="l c">עַל הַכֹּל ה' אֱלֹהֵינוּ אֲנַחְנוּ מוֹדִים לָךְ וּמְבָרְכִים שְׁמָךְ,</div>
+<div class="l c">בָּרוּךְ אַתָּה ה', עַל הָאָרֶץ וְעַל הַמָּזוֹן:</div>
+</div>
+
+<div class="b"><span class="lab">ברכה שלישית · ירושלים</span>
+<div class="l"><span class="first">רַחֵם</span> ה' אֱלֹהֵינוּ עַל יִשְׂרָאֵל עַמָּךְ וְעַל יְרוּשָׁלַיִם עִירָךְ</div>
+<div class="l c">וְעַל מִקְדָּשָׁךְ וְעַל מַלְכוּת בֵּית דָּוִד מְשִׁיחָךְ,</div>
+<button class="add" aria-expanded="false" aria-controls="ins2"><span class="pl" aria-hidden="true">+</span>בראש חודש ובחול המועד</button>
+<div class="ib" id="ins2" hidden><div class="ir"><span class="ik">ראש חודש</span><span class="it">וְזָכְרֵנוּ בְּיוֹם רֹאשׁ הַחֹדֶשׁ הַזֶּה.</span><button class="fb" aria-expanded="false" aria-controls="f4">הנוסח המלא</button><div class="fl" id="f4" hidden><p>אֱלֹהֵינוּ וֵאלֹהֵי אֲבוֹתֵינוּ, יַעֲלֶה וְיָבֹא וְיַגִּיעַ, וְיֵרָאֶה וְיֵרָצֶה וְיִשָּׁמַע, וְיִפָּקֵד וְיִזָּכֵר, זִכְרוֹנֵנוּ וּפִקְדוֹנֵנוּ וְזִכְרוֹן אֲבוֹתֵינוּ, וְזִכְרוֹן מָשִׁיחַ בֶּן דָּוִד עַבְדֶּךָ, וְזִכְרוֹן יְרוּשָׁלַיִם עִיר קׇדְשֶׁךָ, וְזִכְרוֹן כׇּל עַמְּךָ בֵּית יִשְׂרָאֵל, לְפָנֶיךָ, לִפְלֵטָה לְטוֹבָה לְחֵן לְחֶסֶד וּלְרַחֲמִים, לְחַיִּים וּלְשָׁלוֹם, בְּיוֹם רֹאשׁ הַחֹדֶשׁ הַזֶּה. זׇכְרֵנוּ ה' אֱלֹהֵינוּ בּוֹ לְטוֹבָה, וּפׇקְדֵנוּ בוֹ לִבְרָכָה, וְהוֹשִׁיעֵנוּ בוֹ לְחַיִּים. וּבִדְבַר יְשׁוּעָה וְרַחֲמִים חוּס וְחׇנֵּנוּ, וְרַחֵם עָלֵינוּ וְהוֹשִׁיעֵנוּ, כִּי אֵלֶיךָ עֵינֵינוּ, כִּי אֵל מֶלֶךְ חַנּוּן וְרַחוּם אָתָּה.</p></div></div><div class="ir"><span class="ik">חול המועד פסח</span><span class="it">וְשַׂמְּחֵנוּ בְּיוֹם חַג הַמַּצּוֹת הַזֶּה.</span><button class="fb" aria-expanded="false" aria-controls="f5">הנוסח המלא</button><div class="fl" id="f5" hidden><p>אֱלֹהֵינוּ וֵאלֹהֵי אֲבוֹתֵינוּ, יַעֲלֶה וְיָבֹא וְיַגִּיעַ, וְיֵרָאֶה וְיֵרָצֶה וְיִשָּׁמַע, וְיִפָּקֵד וְיִזָּכֵר, זִכְרוֹנֵנוּ וּפִקְדוֹנֵנוּ וְזִכְרוֹן אֲבוֹתֵינוּ, וְזִכְרוֹן מָשִׁיחַ בֶּן דָּוִד עַבְדֶּךָ, וְזִכְרוֹן יְרוּשָׁלַיִם עִיר קׇדְשֶׁךָ, וְזִכְרוֹן כׇּל עַמְּךָ בֵּית יִשְׂרָאֵל, לְפָנֶיךָ, לִפְלֵטָה לְטוֹבָה לְחֵן לְחֶסֶד וּלְרַחֲמִים, לְחַיִּים וּלְשָׁלוֹם, בְּיוֹם חַג הַמַּצּוֹת הַזֶּה. זׇכְרֵנוּ ה' אֱלֹהֵינוּ בּוֹ לְטוֹבָה, וּפׇקְדֵנוּ בוֹ לִבְרָכָה, וְהוֹשִׁיעֵנוּ בוֹ לְחַיִּים. וּבִדְבַר יְשׁוּעָה וְרַחֲמִים חוּס וְחׇנֵּנוּ, וְרַחֵם עָלֵינוּ וְהוֹשִׁיעֵנוּ, כִּי אֵלֶיךָ עֵינֵינוּ, כִּי אֵל מֶלֶךְ חַנּוּן וְרַחוּם אָתָּה.</p></div></div><div class="ir"><span class="ik">חול המועד סוכות</span><span class="it">וְשַׂמְּחֵנוּ בְּיוֹם חַג הַסּוּכּוֹת הַזֶּה.</span><button class="fb" aria-expanded="false" aria-controls="f7">הנוסח המלא</button><div class="fl" id="f7" hidden><p>אֱלֹהֵינוּ וֵאלֹהֵי אֲבוֹתֵינוּ, יַעֲלֶה וְיָבֹא וְיַגִּיעַ, וְיֵרָאֶה וְיֵרָצֶה וְיִשָּׁמַע, וְיִפָּקֵד וְיִזָּכֵר, זִכְרוֹנֵנוּ וּפִקְדוֹנֵנוּ וְזִכְרוֹן אֲבוֹתֵינוּ, וְזִכְרוֹן מָשִׁיחַ בֶּן דָּוִד עַבְדֶּךָ, וְזִכְרוֹן יְרוּשָׁלַיִם עִיר קׇדְשֶׁךָ, וְזִכְרוֹן כׇּל עַמְּךָ בֵּית יִשְׂרָאֵל, לְפָנֶיךָ, לִפְלֵטָה לְטוֹבָה לְחֵן לְחֶסֶד וּלְרַחֲמִים, לְחַיִּים וּלְשָׁלוֹם, בְּיוֹם חַג הַסֻּכּוֹת הַזֶּה. זׇכְרֵנוּ ה' אֱלֹהֵינוּ בּוֹ לְטוֹבָה, וּפׇקְדֵנוּ בוֹ לִבְרָכָה, וְהוֹשִׁיעֵנוּ בוֹ לְחַיִּים. וּבִדְבַר יְשׁוּעָה וְרַחֲמִים חוּס וְחׇנֵּנוּ, וְרַחֵם עָלֵינוּ וְהוֹשִׁיעֵנוּ, כִּי אֵלֶיךָ עֵינֵינוּ, כִּי אֵל מֶלֶךְ חַנּוּן וְרַחוּם אָתָּה.</p></div></div><div class="src2">הנוסח המלא: נוסח אשכנז, מתוך ויקיטקסט</div></div>
+<div class="l c">וּבְנֵה יְרוּשָׁלַיִם בִּמְהֵרָה בְיָמֵינוּ,</div>
+<div class="l c">בָּרוּךְ אַתָּה ה', בּוֹנֵה יְרוּשָׁלָיִם:</div>
+</div>
+
+<div class="b"><span class="lab">ברכה רביעית · הטוב והמטיב</span>
+<div class="l"><span class="first">בָּרוּךְ</span> אַתָּה ה' אֱלֹהֵינוּ מֶלֶךְ הָעוֹלָם,</div>
+<div class="l c">אָבִינוּ מַלְכֵּנוּ הַמֶּלֶךְ הַטּוֹב וְהַמֵּטִיב לַכֹּל,</div>
+<div class="l c">הוּא הֵטִיב הוּא מֵטִיב הוּא יֵיטִיב לָנוּ.</div>
+<div class="l c">הוּא גְמָלָנוּ הוּא גוֹמְלֵנוּ הוּא יִגְמְלֵנוּ,</div>
+<div class="l c">חֵן וָחֶסֶד וְרַחֲמִים וְכָל טוֹב:</div>
+</div>
+
+</div>
+</section>
+<style>
+details{border-top:1px solid var(--line);padding:4px 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:52px;font:500 17px FRL,serif}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:22px;color:var(--mut)}
+details[open] summary::after{content:"−"}
+.r{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:10px;align-items:baseline;padding:7px 0;border-bottom:1px solid var(--line)}
+.r:last-child{border:0}
+.r .k{font-size:14px;color:var(--mut)}
+.r span:last-child{font:calc(19px*var(--z))/1.5 SH,serif}
+.nt{font-size:calc(15px*var(--z));color:var(--mut);line-height:1.6;margin:22px 0 8px;text-align:center}
+.nt p{margin:0 0 10px}
+</style>
+
+<div class="nt">
+<p>אם אפשר, יש לומר הנוסח המלא של רצה, יעלה ויבא ועל הנסים, כי בנוסח הקצר יוצא ידי חובה בהוספות אלו רק בדיעבד.</p>
+<p>נוסח זה של ברכת המזון מבוסס על דברי הרמב"ם ושאר הראשונים, ומי שקשה לו לומר כל הנוסח הנהוג, יכול לצאת בזה אפילו לכתחילה.</p>
+</div>
+<style>
+#teshuva{margin-top:44px;padding-top:30px;border-top:1px solid var(--line)}
+#teshuva h2{font:700 26px/1.15 SH,serif;text-align:center;margin:0}
+.sub{text-align:center;color:var(--mut);font-size:14px;margin:8px 0 22px}
+.tx{font-size:calc(17px*var(--z));line-height:1.75;text-align:justify}
+.tx p{margin:0 0 .9em}
+.tx b{font:700 1.15em SH,serif}
+.pq{text-align:center;font:calc(21px*var(--z))/1.4 SH,serif;margin:30px 0}
+.ab{background:var(--soft);border-radius:14px;padding:18px;font-size:15px;line-height:1.7;text-align:center}
+.ab h3{margin:0 0 6px;font:500 13px FRL,serif;color:var(--mut)}
+.ab strong{font-weight:500}
+.ab a,.sub a{color:inherit;text-decoration:underline;text-decoration-color:var(--mut);text-decoration-thickness:1px;text-underline-offset:3px}
+.ab a:focus-visible,.sub a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+</style>
+<section id="teshuva">
+<h2>מקור הנוסח</h2>
+<div class="sub">מתוך שו"ת <a href="https://hebrewbooks.org/pdfpager.aspx?req=1525&amp;pgnum=62" target="_blank" rel="noopener">אור יצחק</a> ח"א, או"ח סימן נ"ט, עמ' ס-סא</div>
+<div class="tx">
+<p><b>כתב</b> המחבר וז"ל: היו המסובין וכו'. וכתב המג"א בהקדמה לסעיף, וז"ל: נוסח ברכת המזון הקצר להרב מוהר"ר נפתלי, יאמר וכו' ע"כ, עיי"ש.</p>
+<p><b>הנה</b> בענין נוסח ברכת המזון, יש בו הרבה נוסחאות זה מוסיף וזה פוחת, ולא רק במה שאומרים אחר ברכה רביעית בהרחמן וכו', אלא שבכל ברכה מהראשונה עד הרביעית ועד בכלל, דכשתעיין בספרים תמצא שכל אחד נוסחתו אחרת מזולתו. [וכמובא בשו"ע או"ח סי' קפ"ז-קפ"ט].</p>
+<p><b>והנוסח</b> שיש לנו היום בארבע ברכות, הוא כמעט כמו הנוסח שנמצא בספר לקט יושר [או"ח עמ' 37] תלמיד הרב בעל תרומת הדשן. ונוסח הרמב"ם במשנה תורה [סוף ספר אהבה בנוסחאות התפילה] הוא מאוד מקוצר. ויסוד ברכת המזון בקצרה שהדפסתי [יובא להלן] לזכות הרבים, הוא על פי דברי הרמב"ם.</p>
+<p><b>ונוסח</b> מקוצר מברכת המזון, אין זה דבר חדש משלי, אלא כבר בראשונים ובאחרונים הובאו הרבה נוסחאות קצרים, ולכל אחד נוסח משלו. אלא דא עקא שנוסח הקצר שכתבו אינו מדויק לענ"ד וכמה דברים החסירו, שלפי הנראה אפשר שזה מעכב בדיעבד, ובפרט הנוסח הקצר שנמצא בכל בו [סי' כ"ו דף כ"ד סע"ב].</p>
+<p><b>ומה</b> שכתבו הראשונים והאחרונים נוסח ברכת המזון בקצרה, הוא כי תמיד היו אנשים ונשים שלא ברכו ברכת המזון בגלל האריכות, וברכת המזון דאורייתא, ולכן כדאי לקצר בה כדי שיצאו עיקר חובתם בין מן התורה ובין מדרבנן. והנה בימינו הרבה אנשים (ביודעים ובלא יודעים) אוכלים כל מני לחמניות ופיצה (ופיתה עם פלאפל), ואומרים שברכתם בורא מיני מזונות, ובודאי שהם טועים ומטעים, וכל זה נגרם להם שהם מתעצלים ליטול ידים ולברך ברכת המזון הארוכה בעיניהם.</p>
+<p><b>וכן</b> בימינו הרבה אנשים ובפרט הנשים, ויותר באלו הגרים באמריקה שאינם יודעים לשון הקודש, ולא היו מברכים ברכת המזון כלל וכלל, ועכשיו שהדפסתי את נוסח ברכת המזון בקצרה, ברוך השם, כמה וכמה זכויות אני יכול לזקוף לזכותי, שהרבה אנשים ונשים מברכים ברכת המזון. [ותודות לאל חלקנו כמה רבבות מברכונים אלה].</p>
+<p><b>ומה</b> שיש אנשים שמברכים עתה את ברכת המזון הקצר, ועד עכשיו היו מברכין בארוכה, אין הדבר חשוב הפסד לעומת הרווח שבדבר. רצוני לומר, דכיון שיוצאים בנוסח הקצר לכל הדעות, א"כ לא כדאי להסתיר את הנוסח הזה מאלה שלא היו מברכים כלל, בגלל קצורם של המאריכים, כיון שגם הם יוצאים בזה בודאי, וכל ישראל ערבים זה בזה. ועוד אוסיף ואומר, שגם באלה שהיו אומרים את ברכת המזון הארוכה ועתה אומרים בקצרה, מצאתי ברכה, דהרבה בגלל אריכות הברכה ומהירות הזמן, אינם נותנים לב כלל למה שמוציאים בפיהם, ועתה כיון שמברכים בנוסח המקוצר, מכוונים יותר, וכמו שהעידו והגידו הרבה אנשים. ואין לומר שבזה שמקצרים בנוסח, אתה מבטל מנהג כלל ישראל, דאין זה נכון, כי נוסחאות ברכת המזון שונו ונשתנו הרבה פעמים.</p>
+<p><b>ועיקר</b> הקצור שניכר מאוד, הוא שדלגנו את נוסח הרחמן שלאחר ברכה רביעית, ולא הזכרנו מזה מאומה. והנה בודאי שאין אמירת הרחמן חיוב כלל, והכל הוא לפי רצונו של אדם, וכמו שכתב בכל בו [סי' כ"ה דף כ"ג רע"ג], ואחר זאת הברכה אומר הרחמן ומאריך כרצונו וכו' עיי"ש.</p>
+<p><b>והנה</b> יש לי סדור נקרא סדור חתם סופר (שנדפס ע"י חוג חתם סופר בבני ברק) והובא שם נוסח ברכת המזון בקצרה, וכתב שם: בשעת הדחק שאין פנאי לברך ברכת המזון הארוך, כתב המגן אברהם [בסי' קצ"ב] בשם מהר"ר נפתלי בהסכמת גדולים מחכמי צרפת שיאמר וכו'. ואני עשיתי הדבר יותר קל, כי לא לכל אחד יש סדור כזה או אחר, בזמן שהוא צריך לברך בקצרה. ועוד שהנוסח שלי יותר מדוייק, וכמעט כולו לשון הרמב"ם, חוץ מהפסוקים שדלגתי שהרבה אומרים שלא לומר אותם, או שאין צורך לומר אותם. ואין ספק אצלי שגם לכתחילה אפשר לומר הנוסח הקצר אם אינו יכול לכוין היטב, ולדאבוננו רוב העולם כיום לא מכוונים, ואם יברכו בקצרה יש תקוה שיברכו בכוונה.</p>
+<p><b>ועיין</b> בספר שו"ע הגר"ז [סי' קפ"ז] שכתב, וכן בשעת הדחק שהוא נחפז ולא יוכל לברך בכוונה אם יצטרך לברך כל הברכה הארוכה כתיקונה, יכול לקצר ולדלג בברכת הארץ ובבונה ירושלים, וא"צ לומר [שיכול לדלג] בברכה רביעית וכו', עכ"ל. ומה שכתב בסוף דבריו אבל בברכת הזן אין לדלג בה, אינו מובן כוונתו, ועל כל פנים נוסח ברכת הזן שהדפסנו הוא לשון הרמב"ם, אלא שדלגנו הפסוק, שזה ודאי לא מעכב, ולא עוד אלא שאחרים אומרים שלא לאומרו וכנ"ל. (ויש עוד הרבה סדורים שכתבו נוסח ברכת המזון הקצר, ושם כתבו שזה בשביל הנשים או קטנים. אולם אין מצוי אצלי הסדורים הנ"ל).</p>
+<p><b>וזה</b> נוסח ברכת המזון הקצר שתיקנתי. [הנוסח מובא בראש הדף]</p>
+</div>
+<div class="pq">וטוב מעט בכוונה מהרבות שלא בכוונה.</div>
+<div class="ab"><h3>על המחבר</h3>הנוסח מתוך שו"ת <a href="https://hebrewbooks.org/pdfpager.aspx?req=1525&amp;pgnum=62" target="_blank" rel="noopener"><strong>אור יצחק</strong></a> (ח"א, או"ח סימן נ"ט, עמ' ס-סא) לגאון <a href="https://he.wikipedia.org/wiki/%D7%99%D7%A6%D7%97%D7%A7_%D7%A2%D7%91%D7%90%D7%93%D7%99_(%D7%A8%D7%91)" target="_blank" rel="noopener"><strong>רבי יצחק עבאדי</strong></a> זצ"ל (תרצ"ג-תשפ"ו, 1933-2025). נולד בוונצואלה וגדל בטבריה, ובצעירותו נשלח על ידי החזון איש ללמוד בלייקווד אצל רבי אהרן קוטלר, שמינה אותו לפוסק הישיבה והקהילה. ייסד את כולל "אוהל תורה" בלייקווד ובירושלים.</div>
+</section>
+</main>
+<script>
+{
+const r=document.documentElement;let z=1;
+try{z=parseFloat(localStorage.getItem('bm-z'))||1}catch(e){}
+const set=v=>{z=Math.min(1.6,Math.max(.8,Math.round(v*10)/10));r.style.setProperty('--z',z);try{localStorage.setItem('bm-z',z)}catch(e){}};
+set(z);
+document.getElementById('up').addEventListener('click',()=>set(z+.1));
+document.getElementById('dn').addEventListener('click',()=>set(z-.1));
+document.querySelectorAll('.add,.fb').forEach(b=>b.addEventListener('click',()=>{const o=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!o));document.getElementById(b.getAttribute('aria-controls')).hidden=o;}));
+}
+</script>
+<script>
+if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
+</script>
+</body>
+</html>
