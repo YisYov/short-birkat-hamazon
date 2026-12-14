@@ -172,7 +172,7 @@ document.querySelectorAll('.add,.fb').forEach(b=>b.addEventListener('click',()=>
 }
 </script>
 <script>
-if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{}); navigator.serviceWorker.register('sw.js').catch(()=>{})})}
 </script>
 <script data-goatcounter="https://yiyo.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
